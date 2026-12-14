@@ -33,4 +33,7 @@ int32_t main() {
         }
         return dist;
     };
+
+    auto d_start = dijkstra(0), d_end = dijkstra(n - 1);
+    for (auto [u, v, w] : edges) {}
 }
