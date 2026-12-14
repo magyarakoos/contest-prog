@@ -35,5 +35,10 @@ int32_t main() {
     };
 
     auto d_start = dijkstra(0), d_end = dijkstra(n - 1);
-    for (auto [u, v, w] : edges) {}
+    for (auto [u, v, w] : edges) {
+        int d = d_start[n - 1];
+        int nd = min(d_start[u] + d_end[v],
+                     d_start[v] + d_end[u]) +
+                 w;
+        if (nd) }
 }
