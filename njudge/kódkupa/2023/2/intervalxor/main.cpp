@@ -13,7 +13,7 @@ int32_t main() {
             int div = x / (1 << (i + 1)) * (1 << i);
             int rem =
                 max<int>(0, x % (1 << (i + 1)) - (1 << i));
-            cout << rem << " ";
+            cout << div << " ";
         }
         cout << "\n";
     }
