@@ -2,6 +2,8 @@
 using namespace std;
 #define int int64_t
 
+const int INF = 1e18;
+
 int32_t main() {
     cin.tie(0), ios::sync_with_stdio(0);
     int n, m;
@@ -13,4 +15,8 @@ int32_t main() {
         g[u].push_back(v);
         g[v].push_back(u);
     }
+
+    auto dijkstra = [&](int start) {
+        vector<int> dist(n, INF);
+    };
 }
