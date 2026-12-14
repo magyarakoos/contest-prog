@@ -17,16 +17,16 @@ int32_t main() {
             // printf("(%ld %ld) ", div, rem);
         }
         cout << "\n";
-        vector<int> cnt(30);
-        for (int i = 0; i <= x; i++) {
-            auto bs = bitset<30>(i);
-            for (int j = 0; j < 30; j++) {
-                cnt[j] += bs[j];
-            }
-        }
-        for (int i = 0; i < 30; i++) {
-            cout << cnt[i] << " ";
-        }
-        cout << "\n\n";
+        // vector<int> cnt(30);
+        // for (int i = 0; i <= x; i++) {
+        //     auto bs = bitset<30>(i);
+        //     for (int j = 0; j < 30; j++) {
+        //         cnt[j] += bs[j];
+        //     }
+        // }
+        // for (int i = 0; i < 30; i++) {
+        //     cout << cnt[i] << " ";
+        // }
+        // cout << "\n\n";
     }
 }
