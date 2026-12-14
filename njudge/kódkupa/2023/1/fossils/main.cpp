@@ -24,6 +24,13 @@ int32_t main() {
         while (!pq.empty()) {
             auto [d, u] = *pq.begin();
             if (d != dist[u]) continue;
-            for (int) }
+            for (auto [v, w] : g[u]) {
+                if (d + w < dist[v]) {
+                    dist[v] = d + w;
+                    pq.insert({d + w, v});
+                }
+            }
+        }
+        return dist;
     };
 }
