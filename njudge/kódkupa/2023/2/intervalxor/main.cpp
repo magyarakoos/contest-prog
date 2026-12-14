@@ -6,11 +6,14 @@ int32_t main() {
     cin.tie(0)->sync_with_stdio(0);
     int q;
     cin >> q;
+    for (int i = 0; i <= 6; i++) {
+        cout << bitset<3>(i).to_string() << "\n";
+    }
     while (q--) {
         int x;
         cin >> x;
         for (int i = 0; i < 30; i++) {
-            int div = x / (1 << (i + 1)) * (1 << i);
+            int div = (x + 1) / (1 << (i + 1)) * (1 << i);
             int rem =
                 max<int>(0, x % (1 << (i + 1)) - (1 << i));
             cout << div << " ";
