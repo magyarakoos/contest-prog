@@ -18,7 +18,7 @@ int32_t main() {
             int rem = max<int>(0, (x + 1) % (1 << (i + 1)) -
                                       (1 << i));
             cout << div + rem << " ";
-            part1 += (div + rem) % 2;
+            part1 |= ((div + rem) & 1) << i;
             // printf("(%ld %ld) ", div, rem);
         }
         cout << "\n";
