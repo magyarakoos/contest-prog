@@ -41,6 +41,10 @@ int32_t main() {
         int nd = min(d_start[u] + d_end[v],
                      d_start[v] + d_end[u]) +
                  w;
-        if (nd - (w - 1) < d) {}
+        if (nd - (w - 1) < d) {
+            result = min(result, nd - d + 1);
+        }
     }
+
+    cout << (result < INF ? result : -1) << "\n";
 }
