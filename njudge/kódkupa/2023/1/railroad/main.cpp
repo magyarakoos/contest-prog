@@ -54,11 +54,12 @@ int32_t main() {
 
     auto [d_start, prv] = dijkstra(0);
     auto [d_end, _] = dijkstra(n - 1);
-    auto bad_edges = shortest_path(prv);
+    auto bad_nodes = shortest_path(prv);
 
     int result = INF;
     for (auto [u, v, w] : edges) {
-        if (bad_edges.count({u, v})) continue;
+        if (bad_nodes.count(u) || bad_nodes.count(v))
+            continue;
         int d = d_start[n - 1];
         int nd = min(d_start[u] + d_end[v],
                      d_start[v] + d_end[u]) +
