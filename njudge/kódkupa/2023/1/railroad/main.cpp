@@ -43,6 +43,8 @@ int32_t main() {
                      d_start[v] + d_end[u]) +
                  w;
         if (nd - (w - 1) < d) {
+            cout << nd << " " << d << " " << u << " " << v
+                 << nd - d + 1 << "\n";
             result = min(result, nd - d + 1);
         }
     }
