@@ -38,16 +38,11 @@ int32_t main() {
     };
 
     auto shortest_path = [&](const vector<int>& prv) {
-        vector<int> path;
+        set<int> result;
         int u = n - 1;
         while (u != -1) {
-            path.push_back(u);
+            result.insert(u);
             u = prv[u];
-        }
-        set<array<int, 2>> result;
-        for (size_t i = 1; i < path.size(); i++) {
-            result.insert({path[i - 1], path[i]});
-            result.insert({path[i], path[i - 1]});
         }
         return result;
     };
@@ -58,7 +53,7 @@ int32_t main() {
 
     int result = INF;
     for (auto [u, v, w] : edges) {
-        if (bad_nodes.count(u) || bad_nodes.count(v))
+        if (bad_nodes.count(u) && bad_nodes.count(v))
             continue;
         int d = d_start[n - 1];
         int nd = min(d_start[u] + d_end[v],
