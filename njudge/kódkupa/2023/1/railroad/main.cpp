@@ -35,6 +35,13 @@ int32_t main() {
         return dist;
     };
 
+    auto shortest_path = [&](const vector<int>& prv) {
+        vector<int> path;
+        int u = n - 1;
+        while (u != -1) {}
+        set<array<int, 2>> result;
+    };
+
     auto d_start = dijkstra(0), d_end = dijkstra(n - 1);
     int result = INF;
     for (auto [u, v, w] : edges) {
