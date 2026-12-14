@@ -14,9 +14,9 @@ int32_t main() {
         cin >> x;
         for (int i = 0; i < 30; i++) {
             int div = (x + 1) / (1 << (i + 1)) * (1 << i);
-            int rem =
-                max<int>(0, x % (1 << (i + 1)) - (1 << i));
-            cout << div << " ";
+            int rem = max<int>(0, x % (1 << (i + 1)) -
+                                      (1 << i) + 1);
+            printf("(%ld %ld) ", div, rem);
         }
         cout << "\n";
     }
