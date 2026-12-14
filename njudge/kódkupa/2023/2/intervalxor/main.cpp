@@ -6,8 +6,8 @@ int32_t main() {
     cin.tie(0)->sync_with_stdio(0);
     int q;
     cin >> q;
-    for (int i = 0; i <= 6; i++) {
-        cout << bitset<3>(i).to_string() << "\n";
+    for (int i = 0; i <= 16; i++) {
+        cout << bitset<5>(i).to_string() << "\n";
     }
     while (q--) {
         int x;
@@ -16,7 +16,8 @@ int32_t main() {
             int div = (x + 1) / (1 << (i + 1)) * (1 << i);
             int rem = max<int>(0, x % (1 << (i + 1)) -
                                       (1 << i) + 1);
-            printf("(%ld %ld) ", div, rem);
+            cout << div + rem << " ";
+            // printf("(%ld %ld) ", div, rem);
         }
         cout << "\n";
     }
