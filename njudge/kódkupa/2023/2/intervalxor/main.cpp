@@ -10,7 +10,8 @@ int32_t main() {
         int x;
         cin >> x;
         for (int i = 0; i < 30; i++) {
-            cout << x / (1 << (i + 1)) << " ";
+            int div = x / (1 << (i + 1)) * (1 << i);
+            int rem = x / (1 << (i + 1));
         }
         cout << "\n";
     }
