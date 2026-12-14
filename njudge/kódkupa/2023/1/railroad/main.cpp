@@ -16,8 +16,9 @@ int32_t main() {
         g[v].push_back({u, w});
     }
 
-    auto dijkstra = [&](int start) {
-        vector<int> dist(n, INF);
+    auto dijkstra =
+        [&](int start) -> array<vector<int>, 2> {
+        vector<int> dist(n, INF), prv(n, -1);
         dist[start] = 0;
         set<array<int, 2>> pq;
         pq.insert({0, start});
@@ -28,11 +29,12 @@ int32_t main() {
             for (auto [v, w] : g[u]) {
                 if (d + w < dist[v]) {
                     dist[v] = d + w;
+                    prv[v] = u;
                     pq.insert({d + w, v});
                 }
             }
         }
-        return dist;
+        return {dist, prv};
     };
 
     auto shortest_path = [&](const vector<int>& prv) {
@@ -40,9 +42,14 @@ int32_t main() {
         int u = n - 1;
         while (u != -1) {}
         set<array<int, 2>> result;
+
+        return result;
     };
 
-    auto d_start = dijkstra(0), d_end = dijkstra(n - 1);
+    auto [d_start, prv] = dijkstra(0);
+    auto [d_end, _] = dijkstra(n - 1);
+    auto bad_edges = shortest_path(prv);
+
     int result = INF;
     for (auto [u, v, w] : edges) {
         int d = d_start[n - 1];
