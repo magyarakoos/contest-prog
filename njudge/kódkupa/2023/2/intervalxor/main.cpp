@@ -13,16 +13,17 @@ int32_t main() {
         int x;
         cin >> x;
         int part1 = 0;
-        for (int i = 0; i < 30; i++) {
+        cout << part1 << "\n";
+        for (int i = 29; i >= 0; i--) {
             int div = (x + 1) / (1 << (i + 1)) * (1 << i);
             int rem = max<int>(0, (x + 1) % (1 << (i + 1)) -
                                       (1 << i));
+            int cnt = div + rem;
+            part1 |= (cnt & 1) << i;
+
             cout << div + rem << " ";
-            part1 |= ((div + rem) & 1) << i;
-            // printf("(%ld %ld) ", div, rem);
         }
         cout << "\n";
-        cout << part1 << "\n";
         // vector<int> cnt(30);
         // for (int i = 0; i <= x; i++) {
         //     auto bs = bitset<30>(i);
