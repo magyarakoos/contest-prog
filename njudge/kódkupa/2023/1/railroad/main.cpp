@@ -45,8 +45,10 @@ int32_t main() {
             u = prv[u];
         }
         set<array<int, 2>> result;
-        for (size_t i = 1; i < path.size(); i++) {}
-
+        for (size_t i = 1; i < path.size(); i++) {
+            result.insert({path[i - 1], path[i]});
+            result.insert({path[i], path[i - 1]});
+        }
         return result;
     };
 
@@ -56,13 +58,12 @@ int32_t main() {
 
     int result = INF;
     for (auto [u, v, w] : edges) {
+        if (bad_edges.count({u, v})) continue;
         int d = d_start[n - 1];
         int nd = min(d_start[u] + d_end[v],
                      d_start[v] + d_end[u]) +
                  w;
         if (nd - (w - 1) < d) {
-            cout << nd << " " << d << " " << u << " " << v
-                 << nd - d + 1 << "\n";
             result = min(result, nd - d + 1);
         }
     }
