@@ -8,15 +8,22 @@ int32_t main() {
     cin.tie(0), ios::sync_with_stdio(0);
     int n, m;
     cin >> n >> m;
-    vector<vector<int>> g(n);
-    vector<array<int, 2>> edges(m);
-    for (auto& [u, v] : edges) {
-        cin >> u >> v;
-        g[u].push_back(v);
-        g[v].push_back(u);
+    vector<vector<array<int, 2>>> g(n);
+    vector<array<int, 3>> edges(m);
+    for (auto& [u, v, w] : edges) {
+        cin >> u >> v >> w;
+        g[u].push_back({v, w});
+        g[v].push_back({u, w});
     }
 
     auto dijkstra = [&](int start) {
         vector<int> dist(n, INF);
+        dist[start] = 0;
+        set<array<int, 2>> pq;
+        pq.insert({0, start});
+        while (!pq.empty()) {
+            auto [d, u] = *pq.begin();
+            if (d != dist[u]) continue;
+            for (int) }
     };
 }
