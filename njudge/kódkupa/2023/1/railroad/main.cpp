@@ -40,8 +40,12 @@ int32_t main() {
     auto shortest_path = [&](const vector<int>& prv) {
         vector<int> path;
         int u = n - 1;
-        while (u != -1) {}
+        while (u != -1) {
+            path.push_back(u);
+            u = prv[u];
+        }
         set<array<int, 2>> result;
+        for (size_t i = 1; i < path.size(); i++) {}
 
         return result;
     };
